@@ -5,9 +5,9 @@ source /usr/share/yunohost/helpers
 #=================================================
 # DOWNLOAD, CHECK AND UNPACK SOURCE
 #=================================================
-ynh_script_progression "Setting up source files..."
+#ynh_script_progression "Setting up source files..."
 
-ynh_setup_source --dest_dir="$install_dir"
+#ynh_setup_source --dest_dir="$install_dir"
 
 #=================================================
 # SYSTEM CONFIGURATION
@@ -22,7 +22,7 @@ ynh_config_add_nginx
 ynh_script_progression "Installing the app..."
 
 pushd "$install_dir"
- 	ynh_hide_warnings ynh_exec_as_app npm install "docsify-cli@$(ynh_app_upstream_version)"
+ 	ynh_hide_warnings ynh_exec_as_app npm install --prefix "$install_dir" "docsify-cli@$(ynh_app_upstream_version)"
  	if [ ! -e $data_dir/mysite ]; then
     	$install_dir/bin/docsify init "$data_dir/mysite" --local
 	fi
