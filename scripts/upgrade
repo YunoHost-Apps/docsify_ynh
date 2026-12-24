@@ -23,6 +23,7 @@ ynh_script_progression "Installing the app..."
 
 pushd "$install_dir"
  	ynh_hide_warnings ynh_exec_as_app npm install --prefix "$install_dir" "docsify-cli@$(ynh_app_upstream_version)"
+  ynh_exec_as_app cp -r "$install_dir/node_modules/docsify/dist/themes" "$data_dir/mysite/vendor/"
 popd
 
 chown -R "$app:www-data" "$install_dir"
