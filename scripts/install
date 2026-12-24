@@ -24,7 +24,8 @@ ynh_script_progression "Installing the app..."
 pushd "$install_dir"
  	ynh_hide_warnings ynh_exec_as_app npm install --prefix "$install_dir" "docsify-cli@$(ynh_app_upstream_version)"
  	if [ ! -e $data_dir/mysite ]; then
-    	$install_dir/node_modules/.bin/docsify init "$data_dir/mysite" --local
+    	ynh_exec_as_app $install_dir/node_modules/.bin/docsify init "$data_dir/mysite" --local
+		ynh_exec_as_app cp -r "$install_dir/node_modules/docsify/dist/themes" "$data_dir/mysite/vendor/"
 	fi
 popd
 
